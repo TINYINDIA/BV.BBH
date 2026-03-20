@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BV.BBH — Ultimate Offensive Security Platform</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 22 22">
+          <polygon points="11,1 21,6 21,16 11,21 1,16 1,6" fill="none" stroke="#00ff88" stroke-width="1.5"/>
+          <polygon points="11,5 17,8 17,14 11,17 5,14 5,8" fill="rgba(0,255,136,0.1)" stroke="#00ff88" stroke-width="0.8"/>
+          <circle cx="11" cy="11" r="2" fill="#00ff88"/>
+        </svg>
+        <span class="logo-text">BV.<span class="acc">BBH</span></span>
+      </div>
+      <button class="collapse-btn" onclick="toggleSidebar()">◀</button>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" placeholder="Search..." oninput="searchNav(this.value)" id="nav-search">
+    </div>
+
+    <nav class="nav" id="nav-menu">
+      <div class="nav-label">MAIN</div>
+      <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="ni">⬡</span><span class="nl">Dashboard</span></a>
+      <a class="nav-item" data-page="agent" onclick="navigate('agent')"><span class="ni">★</span><span class="nl">BV.AI Agent</span><span class="nbadge purple">AI</span></a>
+
+      <div class="nav-label">BEGINNER PATH</div>
+      <a class="nav-item" data-page="beginner" onclick="navigate('beginner')"><span class="ni">🎯</span><span class="nl">Beginner Guide</span><span class="nbadge green">START</span></a>
+      <a class="nav-item" data-page="roadmap" onclick="navigate('roadmap')"><span class="ni">🗺</span><span class="nl">Learning Roadmap</span></a>
+
+      <div class="nav-label">CATEGORIES</div>
+      <a class="nav-item" data-page="bugbounty" onclick="navigate('bugbounty')"><span class="ni">◈</span><span class="nl">Bug Bounty</span><span class="nbadge green">$$$</span></a>
+      <a class="nav-item" data-page="redteam" onclick="navigate('redteam')"><span class="ni">◆</span><span class="nl">Red Teaming</span><span class="nbadge red">APT</span></a>
+      <a class="nav-item" data-page="pentest" onclick="navigate('pentest')"><span class="ni">◎</span><span class="nl">Pentesting</span></a>
+      <a class="nav-item" data-page="webapp" onclick="navigate('webapp')"><span class="ni">◇</span><span class="nl">Web App Hacking</span></a>
+      <a class="nav-item" data-page="network" onclick="navigate('network')"><span class="ni">▣</span><span class="nl">Network Hacking</span></a>
+      <a class="nav-item" data-page="mobile" onclick="navigate('mobile')"><span class="ni">▤</span><span class="nl">Mobile Security</span></a>
+      <a class="nav-item" data-page="cloud" onclick="navigate('cloud')"><span class="ni">▥</span><span class="nl">Cloud Hacking</span><span class="nbadge blue">AWS</span></a>
+      <a class="nav-item" data-page="osint" onclick="navigate('osint')"><span class="ni">◉</span><span class="nl">OSINT / Recon</span></a>
+      <a class="nav-item" data-page="exploit" onclick="navigate('exploit')"><span class="ni">⬟</span><span class="nl">Exploitation</span></a>
+      <a class="nav-item" data-page="malware" onclick="navigate('malware')"><span class="ni">◐</span><span class="nl">Malware Analysis</span></a>
+      <a class="nav-item" data-page="forensics" onclick="navigate('forensics')"><span class="ni">◑</span><span class="nl">Forensics</span></a>
+
+      <div class="nav-label">TOOLS</div>
+      <a class="nav-item" data-page="payloads" onclick="navigate('payloads')"><span class="ni">⟨⟩</span><span class="nl">Payload Arsenal</span></a>
+      <a class="nav-item" data-page="checklist" onclick="navigate('checklist')"><span class="ni">▦</span><span class="nl">Checklists</span></a>
+      <a class="nav-item" data-page="notes" onclick="navigate('notes')"><span class="ni">◫</span><span class="nl">Recon Notes</span></a>
+      <a class="nav-item" data-page="report" onclick="navigate('report')"><span class="ni">▤</span><span class="nl">Report Builder</span></a>
+      <a class="nav-item" data-page="cvesearch" onclick="navigate('cvesearch')"><span class="ni">◴</span><span class="nl">CVE Search</span></a>
+      <a class="nav-item" data-page="resources" onclick="navigate('resources')"><span class="ni">📚</span><span class="nl">Resources</span></a>
+      <a class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="ni">⚙</span><span class="nl">Settings</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="api-indicator" id="api-indicator">
+        <div class="api-dot" id="api-dot"></div>
+        <span id="api-label">AI Not Connected</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb">
+          <span class="bc-root">BV.BBH</span>
+          <span class="bc-sep">›</span>
+          <span id="bc-cur">Dashboard</span>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-stat">200+ Tools</div>
+        <div class="tb-stat">13 Categories</div>
+        <div class="api-pill" id="api-pill" onclick="navigate('settings')">
+          <span class="pill-dot" id="pill-dot">●</span>
+          <span id="pill-text">Connect AI</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap" id="page-wrap"></div>
+  </main>
+</div>
+
+<div id="toast-zone"></div>
+
+<script src="data_core.js"></script>
+<script src="data_tools.js"></script>
+<script src="bvai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
